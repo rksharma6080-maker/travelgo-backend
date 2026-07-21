@@ -168,26 +168,7 @@ module.exports .busValidationSchema=  celebrate({
     Joi.string()
   ),
 
-  // ================= RATINGS =================
-
-  // rating: Joi.number().default(0),
-
-  // totalReviews: Joi.number().default(0),
-
-  // // ================= LIVE STATUS =================
-
-  // liveTrackingEnabled: Joi.boolean().default(false),
-
-  // currentLocation: Joi.object({
-
-  //   lat: Joi.number(),
-
-  //   lng: Joi.number()
-
-  // }),
-
-  // ================= POLICIES =================
-
+  
   cancellationPolicy: Joi.object({
 
     refundable: Joi.boolean(),

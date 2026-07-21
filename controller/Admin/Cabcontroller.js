@@ -3,88 +3,7 @@ const Cabmodels = require("../../models/Cabmodels");
 
 const { StatusCodes, INTERNAL_SERVER_ERROR } = require("http-status-codes");
 const Bookingmodel = require("../../models/Bookingmodel");
-//add train
-// module.exports.addCab = async (req, res) => {
-//     try {
-//         const {
-//             cabNumber, cabName, operator, vehicleType, seatingCapacity, luggageCapacity, baseFare, pricePerKm,
-//             pricePerMinute, airConditioned, wifiAvailable, musicAvailable,
-//             driverName, driverPhone, driverImage, driverExperience, driverRating,
-//             isActive,sellerId, underMaintenance,
-//             vehicleModel, fuelType,
-//             rating, cancellationPolicy, cabImage, notes
 
-//         } = req.body;
-
-//         const cabEXIST = await Cabmodels.findOne({ cabNumber });
-//         if (cabEXIST) {
-//             return res.json({
-//                 success: false,
-//                 message: "cab number is already exists",
-//                 status: StatusCodes.BAD_REQUEST
-//             })
-//         }
-
-//         const CabData = {
-//             cabNumber,
-//             cabName,
-//             operator,
-//             vehicleType,
-//             seatingCapacity,
-//             luggageCapacity,
-
-//             baseFare,
-//             pricePerKm,
-//             pricePerMinute,
-
-//             airConditioned,
-//             wifiAvailable,
-//             musicAvailable,
-
-//             driverName,
-//             driverPhone,
-
-//             driverExperience,
-//             driverRating,
-
-//             isActive,
-//             sellerId,
-//             underMaintenance,
-
-//             vehicleModel,
-//             fuelType,
-
-//             rating,
-//             cancellationPolicy,
-
-//             notes,
-
-// //            cabImage: req.files?.cabImage?.[0]?.filename,
-// // driverImage: req.files?.driverImage?.[0]?.filename
-//         };
-
-//         const addCab = await Cabmodels.create(CabData)
-//         await addCab.save()
-//         if (addCab) {
-//             return res.json({
-//                 Status: StatusCodes.OK,
-//                 success: true,
-//                 message: "cab register successfully",
-//                 data: CabData
-
-//             })
-//         }
-//         console.log("🔥 CAB CONTROLLER HIT");
-
-//     } catch (error) {
-//         console.log("error", error)
-//         return res.json({
-//             status: StatusCodes.INTERNAL_SERVER_ERROR,
-//             success: false,
-//             message: "error found"
-//         })
-//     }
-// }
 
 module.exports.addCab = async (req, res) => {
 
@@ -294,33 +213,6 @@ module.exports.getCab = async (req, res) => {
 }
 
 
-//get cab single
-// module.exports.getOnecab = async (req, res) => {
-//     try {
-//         const { _id } = req.query
-//         const getOnecab = await Cabmodels.findOne({ _id })
-//         if (!getOnecab) {
-//             res.json({
-//                 success: false,
-//                 message: "cab not found",
-//                 Status: StatusCodes.BAD_REQUEST
-//             })
-//         } else {
-//             return res.json({
-//                 success: true,
-//                 message: "cab found successfully",
-//                 status: StatusCodes.OK,
-//                 data: getOnecab
-//             })
-//         }
-//     } catch (error) {
-//         res.json({
-//             success: false,
-//             message: "error found",
-//             status: INTERNAL_SERVER_ERROR
-//         })
-//     }
-// }
 
 
 module.exports.getOnecab = async (req, res) => {
@@ -494,48 +386,7 @@ module.exports.updateCab = async (req, res) => {
 }
 
 
-//search cab route
-// module.exports.searchCabRoute = async (req, res) => {
 
-//   try {
-
-//     const { pickupCity, dropCity } = req.query;
-
-//     const cabs = await Cab.find({
-
-//       city: {
-//         $regex: pickupCity,
-//         $options: "i"
-//       },
-
-//       isActive: true
-
-//     });
-
-//     return res.json({
-
-//       success: true,
-//       dropCity: dropCity,
-//       total: cabs.length,
-//       data: cabs
-
-//     });
-
-//   } catch (error) {
-
-//     return res.json({
-//       success: false,
-//       message: error.message
-//     });
-
-//   }
-
-// };
-
-
-
-
-//cab seller bookings admin
 module.exports.getCabSellerBookings = async (req, res) => {
   try {
     const { sellerId } = req.query;

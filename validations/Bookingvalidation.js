@@ -58,28 +58,7 @@ module.exports.bookingValidation = celebrate({
   otherwise: Joi.forbidden()
 }),
 
-    // ================= PASSENGERS =================
-    // passengersDetails: Joi.array()
-    //   .min(1)
-    //   .items(
-    //     Joi.object({
-
-    //       name: Joi.string().required(),
-    //       age: Joi.number().required(),
-    //       gender: Joi.string().required(),
-
-    //       // 👉 seat only for train
-    //       seatNumber: Joi.when(Joi.ref("/bookingType"), {
-    //         is: "train",
-    //         then: Joi.number().required(),
-    //         otherwise: Joi.forbidden()
-    //       }),
-
-    //       seatType: Joi.string().optional()
-
-    //     })
-    //   )
-    //   .required()
+   
      passengersDetails: Joi.when("bookingType", {
       is: Joi.valid("train", "bus", "flight"),
       then: Joi.array()
@@ -103,21 +82,7 @@ module.exports.bookingValidation = celebrate({
       otherwise: Joi.forbidden()
     }),
 
-    // busType: Joi.when("bookingType", {
-    //   is: "bus",
-    //   then: Joi.string()
-    //     .valid(
-    //       "AC Sleeper",
-    //       "Non-AC Sleeper",
-    //       "AC Seater",
-    //       "Non-AC Seater",
-    //       "Volvo",
-    //       "Semi Sleeper"
-    //     )
-    //     .required(),
-    //   otherwise: Joi.forbidden()
-    // }),
-
+   
     boardingPoint: Joi.when("bookingType", {
       is: "bus",
       then: Joi.string().required(),
